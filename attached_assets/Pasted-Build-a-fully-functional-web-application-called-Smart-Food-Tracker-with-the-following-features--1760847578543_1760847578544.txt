@@ -1,0 +1,43 @@
+Build a fully functional web application called "Smart Food Tracker" with the following features:
+
+1. **Inventory Management**
+   - Add items manually (name, quantity, purchase date) or via barcode/receipt scanning (mock OCR okay). 
+   - Auto-calculate expiry for each item using a perishability prediction (mock ML is fine).
+   - Display items in a list with color-coded status: green = fresh, orange = near expiry, red = expired.
+
+2. **OCR + Image Classification**
+   - Upload receipt or product image.
+   - Detect items and quantities automatically.
+   - Predict expiry date using basic perishability rules (mock ML okay for prototype).
+
+3. **Expiry Alerts & Dashboard**
+   - Home dashboard shows:
+       - Expiring soon (≤3 days)
+       - Expired items
+       - Total items in stock
+   - Mock push/on-screen notifications for items nearing expiry.
+
+4. **Recommendation System**
+   - Suggest recipes or consumption tips based on soon-to-expire items.
+   - Recommend donation for items unlikely to be consumed soon.
+
+5. **Donation Interface**
+   - Simulate donation of items to nearby NGOs (mock list or Google Maps embed).
+   - Record donation events in a simple log.
+
+6. **Waste Forecasting**
+   - Predict total food waste per week/month based on inventory and expiry patterns (mock ML calculation okay).
+   - Show analytics graph or chart (pie/bar) for “Consumed vs Wasted vs Donated.”
+
+7. **User Interface**
+   - Clean, responsive design for desktop and mobile.
+   - Minimal clicks to add/update inventory.
+   - Dashboard visualizations for inventory and analytics.
+
+8. **Tech Stack (prototype)**
+   - Frontend: HTML, CSS, JavaScript
+   - Backend: Node.js or Python (FastAPI)
+   - Storage: simple JSON or SQLite for prototype
+   - Use mock ML functions for perishability and waste forecasting.
+
+Make it visually intuitive, with clear dashboards, alerts, and interactive elements. Generate fully working front-end and back-end code with basic database support and sample data for testing.
