@@ -5,7 +5,13 @@ import { Badge } from "@/components/ui/badge";
 import { Plus, AlertCircle, CheckCircle, Clock, Package } from "lucide-react";
 import { Link } from "wouter";
 import type { InventoryItem, DashboardStats } from "@shared/schema";
-import { getItemStatus, getStatusBgColor, formatDaysUntilExpiry, getCategoryIconComponent, capitalize } from "@/lib/utils";
+import {
+  getItemStatus,
+  getStatusBgColor,
+  formatDaysUntilExpiry,
+  getCategoryIconComponent,
+  capitalize,
+} from "@/lib/utils";
 import { format } from "date-fns";
 import heroImage from "@assets/generated_images/Fresh_produce_hero_illustration_02c1a831.png";
 
@@ -18,15 +24,21 @@ export default function Dashboard() {
     queryKey: ["/api/inventory"],
   });
 
-  const expiringItems = items?.filter(item => {
-    const status = getItemStatus(new Date(item.expiryDate));
-    return status === "expiring";
-  }).slice(0, 5) || [];
+  const expiringItems =
+    items
+      ?.filter((item) => {
+        const status = getItemStatus(new Date(item.expiryDate));
+        return status === "expiring";
+      })
+      .slice(0, 5) || [];
 
-  const expiredItems = items?.filter(item => {
-    const status = getItemStatus(new Date(item.expiryDate));
-    return status === "expired";
-  }).slice(0, 5) || [];
+  const expiredItems =
+    items
+      ?.filter((item) => {
+        const status = getItemStatus(new Date(item.expiryDate));
+        return status === "expired";
+      })
+      .slice(0, 5) || [];
 
   if (statsLoading || itemsLoading) {
     return (
@@ -45,22 +57,33 @@ export default function Dashboard() {
       <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-primary/10 via-primary/5 to-background">
         <div className="relative z-10 p-6 md:p-8 lg:p-12">
           <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl font-bold mb-3" data-testid="text-dashboard-title">
+            <h1
+              className="text-3xl md:text-4xl font-bold mb-3"
+              data-testid="text-dashboard-title"
+            >
               Your Food, Zero Waste
             </h1>
             <p className="text-lg text-muted-foreground mb-6">
-              Track your inventory, prevent waste, and make a difference. Together, we can reduce food waste one item at a time.
+              Track your inventory, prevent waste, and make a difference.
+              Together, we can reduce food waste one item at a time.
             </p>
             <Link href="/add">
-              <Button size="lg" className="gap-2" data-testid="button-add-item-cta">
-                <Plus className="h-5 w-5" />
-                Add Items
+              <Button
+                size="lg"
+                className="gap-2"
+                data-testid="button-add-item-cta"
+              >
+                <Plus className="h-5 w-5" /> Add Items
               </Button>
             </Link>
           </div>
         </div>
         <div className="absolute right-0 top-0 h-full w-1/3 opacity-30 hidden lg:block">
-          <img src={heroImage} alt="Fresh produce" className="h-full w-full object-cover" />
+          <img
+            src={heroImage}
+            alt="Fresh produce"
+            className="h-full w-full object-cover"
+          />
         </div>
       </div>
 
@@ -87,7 +110,10 @@ export default function Dashboard() {
             <CheckCircle className="h-4 w-4 text-chart-1" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-chart-1" data-testid="text-fresh-items">
+            <div
+              className="text-3xl font-bold text-chart-1"
+              data-testid="text-fresh-items"
+            >
               {stats?.freshItems || 0}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
@@ -102,12 +128,13 @@ export default function Dashboard() {
             <Clock className="h-4 w-4 text-chart-2" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-chart-2" data-testid="text-expiring-items">
+            <div
+              className="text-3xl font-bold text-chart-2"
+              data-testid="text-expiring-items"
+            >
               {stats?.expiringSoon || 0}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Within 3 days
-            </p>
+            <p className="text-xs text-muted-foreground mt-1">Within 3 days</p>
           </CardContent>
         </Card>
 
@@ -117,12 +144,13 @@ export default function Dashboard() {
             <AlertCircle className="h-4 w-4 text-chart-3" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-chart-3" data-testid="text-expired-items">
+            <div
+              className="text-3xl font-bold text-chart-3"
+              data-testid="text-expired-items"
+            >
               {stats?.expired || 0}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Need attention
-            </p>
+            <p className="text-xs text-muted-foreground mt-1">Need attention</p>
           </CardContent>
         </Card>
       </div>
@@ -144,27 +172,42 @@ export default function Dashboard() {
                 data-testid={`item-expiring-${item.id}`}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`w-1 h-12 rounded ${getStatusBgColor("expiring")}`} />
+                  <div
+                    className={`w-1 h-12 rounded ${getStatusBgColor(
+                      "expiring"
+                    )}`}
+                  />
                   <div className="flex flex-col">
                     <span className="font-medium">{item.name}</span>
                     <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
                       {(() => {
-                        const IconComponent = getCategoryIconComponent(item.category as any);
+                        const IconComponent = getCategoryIconComponent(
+                          item.category as any
+                        );
                         return <IconComponent className="h-3.5 w-3.5" />;
                       })()}
-                      <span>{capitalize(item.category)} • Qty: {item.quantity}</span>
+                      <span>
+                        {capitalize(item.category)} • Qty: {item.quantity}
+                      </span>
                     </div>
                   </div>
                 </div>
                 <div className="text-right">
-                  <Badge variant="outline" className="text-chart-2 border-chart-2">
+                  <Badge
+                    variant="outline"
+                    className="text-chart-2 border-chart-2"
+                  >
                     {formatDaysUntilExpiry(new Date(item.expiryDate))}
                   </Badge>
                 </div>
               </div>
             ))}
             <Link href="/inventory">
-              <Button variant="outline" className="w-full" data-testid="button-view-all-expiring">
+              <Button
+                variant="outline"
+                className="w-full"
+                data-testid="button-view-all-expiring"
+              >
                 View All Expiring Items
               </Button>
             </Link>
@@ -189,20 +232,29 @@ export default function Dashboard() {
                 data-testid={`item-expired-${item.id}`}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`w-1 h-12 rounded ${getStatusBgColor("expired")}`} />
+                  <div
+                    className={`w-1 h-12 rounded ${getStatusBgColor("expired")}`}
+                  />
                   <div className="flex flex-col">
                     <span className="font-medium">{item.name}</span>
                     <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
                       {(() => {
-                        const IconComponent = getCategoryIconComponent(item.category as any);
+                        const IconComponent = getCategoryIconComponent(
+                          item.category as any
+                        );
                         return <IconComponent className="h-3.5 w-3.5" />;
                       })()}
-                      <span>{capitalize(item.category)} • Qty: {item.quantity}</span>
+                      <span>
+                        {capitalize(item.category)} • Qty: {item.quantity}
+                      </span>
                     </div>
                   </div>
                 </div>
                 <div className="text-right">
-                  <Badge variant="outline" className="text-chart-3 border-chart-3">
+                  <Badge
+                    variant="outline"
+                    className="text-chart-3 border-chart-3"
+                  >
                     {formatDaysUntilExpiry(new Date(item.expiryDate))}
                   </Badge>
                 </div>
@@ -210,12 +262,20 @@ export default function Dashboard() {
             ))}
             <div className="flex gap-2">
               <Link href="/donations" className="flex-1">
-                <Button variant="outline" className="w-full" data-testid="button-donate-expired">
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  data-testid="button-donate-expired"
+                >
                   Donate Items
                 </Button>
               </Link>
               <Link href="/inventory" className="flex-1">
-                <Button variant="default" className="w-full" data-testid="button-manage-expired">
+                <Button
+                  variant="default"
+                  className="w-full"
+                  data-testid="button-manage-expired"
+                >
                   Manage Items
                 </Button>
               </Link>
@@ -223,6 +283,36 @@ export default function Dashboard() {
           </CardContent>
         </Card>
       )}
+
+      {/* Recommended Purchases */}
+        <Card className="border-chart-4 bg-chart-4/5">
+        <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+            <Package className="h-5 w-5 text-chart-4" />
+            Recommended Purchases
+            </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+            {/* Static demo data for now; replace with API later */}
+            <div className="flex items-center justify-between p-3 bg-background rounded-md">
+            <div>
+                <span className="font-medium">Milk</span>
+                <p className="text-sm text-muted-foreground">Buy 3 units today</p>
+            </div>
+            </div>
+            <div className="flex items-center justify-between p-3 bg-background rounded-md">
+            <div>
+                <span className="font-medium">Tomatoes</span>
+                <p className="text-sm text-muted-foreground">Buy 2 units</p>
+            </div>
+            </div>
+            <Link href="/inventory">
+            <Button variant="outline" className="w-full" data-testid="button-view-recommendations">
+                View All Recommendations
+            </Button>
+            </Link>
+        </CardContent>
+        </Card>
 
       {/* Empty State */}
       {(!items || items.length === 0) && (
@@ -234,12 +324,16 @@ export default function Dashboard() {
             <div>
               <h3 className="text-xl font-semibold mb-2">No Items Yet</h3>
               <p className="text-muted-foreground mb-6">
-                Start tracking your food inventory to prevent waste and save money.
+                Start tracking your food inventory to prevent waste and save
+                money.
               </p>
               <Link href="/add">
-                <Button size="lg" className="gap-2" data-testid="button-add-first-item">
-                  <Plus className="h-5 w-5" />
-                  Add Your First Item
+                <Button
+                  size="lg"
+                  className="gap-2"
+                  data-testid="button-add-first-item"
+                >
+                  <Plus className="h-5 w-5" /> Add Your First Item
                 </Button>
               </Link>
             </div>
