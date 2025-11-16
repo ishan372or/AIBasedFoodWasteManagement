@@ -12,6 +12,7 @@ import AddItem from "@/pages/add-item";
 import Donations from "@/pages/donations";
 import Analytics from "@/pages/analytics";
 import NotFound from "@/pages/not-found";
+import ShelfLifeAnalytics from "@/pages/Shelf-Life Analytics";
 
 function Router() {
   return (
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/add" component={AddItem} />
       <Route path="/donations" component={Donations} />
       <Route path="/analytics" component={Analytics} />
+      <Route path="/Shelf-Life Analytics" component={ShelfLifeAnalytics} />
       <Route component={NotFound} />
     </Switch>
   );

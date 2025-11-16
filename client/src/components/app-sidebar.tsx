@@ -39,6 +39,13 @@ const menuItems = [
     url: "/analytics",
     icon: BarChart3,
   },
+
+  // NEW SECTION — Shelf-Life Analytics
+  {
+    title: "Shelf-Life Analytics",
+    url: "/Shelf-life Analytics",
+    icon: BarChart3,
+  },
 ];
 
 export function AppSidebar() {
@@ -59,12 +66,16 @@ export function AppSidebar() {
               </div>
             </div>
           </div>
+
           <SidebarGroupContent>
             <SidebarMenu>
               {menuItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={location === item.url}>
-                    <Link href={item.url} data-testid={`link-${item.title.toLowerCase().replace(" ", "-")}`}>
+                    <Link
+                      href={item.url}
+                      data-testid={`link-${item.title.toLowerCase().replace(/ /g, "-")}`}
+                    >
                       <item.icon className="h-4 w-4" />
                       <span>{item.title}</span>
                     </Link>
@@ -73,14 +84,14 @@ export function AppSidebar() {
               ))}
             </SidebarMenu>
           </SidebarGroupContent>
+
         </SidebarGroup>
       </SidebarContent>
+
       <SidebarFooter>
         <div className="px-4 py-4 border-t">
           <div className="flex items-center justify-between">
-            <div className="text-xs text-muted-foreground">
-              Theme
-            </div>
+            <div className="text-xs text-muted-foreground">Theme</div>
             <ThemeToggle />
           </div>
         </div>
